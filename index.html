@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Countdown Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card" id="app">
+    <div class="topbar">
+      <h1>Countdown Timer</h1>
+      <div class="toggle-row">
+        <label class="small-label">Dark</label>
+        <input id="darkToggle" type="checkbox" />
+      </div>
+    </div>
+
+    <div class="display" id="display">00:10</div>
+
+    <div class="row">
+      <input id="secondsInput" type="number" min="1" value="10" aria-label="Seconds input" />
+      
+      <div class="controls" role="group" aria-label="Timer controls">
+        <button id="startBtn">Start</button>
+        <button id="resumeBtn" class="ghost small">Resume</button>
+        <button id="stopBtn" class="ghost small">Stop</button>
+        <button id="resetBtn" class="ghost small">Reset</button>
+      </div>
+    </div>
+
+    <div class="presets" role="list" aria-label="Preset timers">
+      <button class="small ghost preset active" data-seconds="5">5s</button>
+      <button class="small ghost preset" data-seconds="10">10s</button>
+      <button class="small ghost preset" data-seconds="60">1m</button>
+    </div>
+
+    <div class="settings">
+      <div class="col">
+        <label for="endSoundSelect">End sound</label>
+        <select id="endSoundSelect">
+          <option value="timer ending.mp3">Beep 1</option>
+          <option value="timer ending2.mp3">Beep 2</option>
+          <option value="timer ending3.mp3">Beep 3</option>
+        </select>
+      </div>
+
+      <div class="col">
+        <label for="vol">Volume</label>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" />
+      </div>
+
+      <div class="col notif">
+        <label class="small-label">
+          <input type="checkbox" id="notifyToggle" /> Desktop notification
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Preload audio -->
+  <audio src="tick-loop.mp3" preload="auto"></audio>
+  <audio src="tick-last.mp3" preload="auto"></audio>
+  <audio src="timer ending.mp3" preload="auto"></audio>
+  <audio src="countdown timer.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
